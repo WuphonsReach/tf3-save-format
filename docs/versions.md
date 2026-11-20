@@ -5,7 +5,7 @@ The u32 after the `tf**` magic. The game reads older versions. When it re-saves 
 ## In short
 
 - **604 is the PC release format and 601 the console format (Observed).** 568 to 599 are pre-release builds. A re-saved older save comes back as the current version (604, now 605), keeping the old number in the header's `value` field.
-- **605 is a newer PC format, first seen on 23 October 2026 (Observed).** In our own saves, a 604 save and the first 605 save sit 28 minutes apart, between the 22 October build 40423 release and the 24 October build 40425. The header reads the same way on 605. A load and re-save of one 604 save on build 40425 also came back 605, and, with no game tick between, no binary layout change was found after the header (**Observed**). What 605 does change is script-state content: `version` 5 to 6 in the mission and guide states, and a new `pauseIndustryClosure` key in the industries state ([script-states.md](script-states.md)). Two tail items remain **Open**. No catalog save is 605 yet. Details under [Game releases and builds](#game-releases-and-builds-2026-10-24).
+- **605 is a newer PC format, first seen on 23 October 2026 (Observed).** Build 40444 (19 November) still writes it. In our own saves, a 604 save and the first 605 save sit 28 minutes apart, between the 22 October build 40423 release and the 24 October build 40425. The header reads the same way on 605. A load and re-save of one 604 save on build 40425 also came back 605, and, with no game tick between, no binary layout change was found after the header (**Observed**). What 605 does change is script-state content: `version` 5 to 6 in the mission and guide states, and a new `pauseIndustryClosure` key in the industries state ([script-states.md](script-states.md)). Two tail items remain **Open**. No catalog save is 605 yet. Details under [Game releases and builds](#game-releases-and-builds-2026-10-24).
 - **568 and 585 headers differ after the preview** (Open); everything after the header was read on all five versions except the money journal and entity data (604 only).
 - **No field names the platform** ([platform.md](platform.md)).
 - The sections below are dated counts of the catalog; they are exempt from the Confirmed / Observed / Open labels.
@@ -92,7 +92,7 @@ An upload date is the latest date a save could have been made, not the date it w
 
 ## Game releases and builds (2026-10-24)
 
-PC releases as Urban Games' [release notes](https://wiki.transportfever3.com/doku.php?id=releasenotes) list them (read 2026-10-24):
+PC releases as Urban Games' [release notes](https://wiki.transportfever3.com/doku.php?id=releasenotes) list them (read 2026-10-24; 40444 added 2026-11-19):
 
 | Build | Date | What the notes say |
 |---|---|---|
@@ -100,6 +100,7 @@ PC releases as Urban Games' [release notes](https://wiki.transportfever3.com/dok
 | 40420 | Steam 8 October, Epic and GOG 15 October | Rendering and video memory, modding tool and API updates, crash and bug fixes |
 | 40423 | 22 October | Performance and graphics memory, modding validation, many crash and bug fixes; save fixes (a crash loading a save after a vehicle's capacity was cut, corrupt saves when the disk filled up, a crash on corrupt saves) |
 | 40425 (Steam) | 24 October | A crash on RTX 50 cards with one NVIDIA driver version |
+| 40444 | 19 November | Line manager filters (cargo or passengers, lines with errors) and quicker passenger setup, vehicle store and mod hub changes, crash fixes (tram tracks at two-way intersections, new games with unsubscribed mods, street building, map editor town and industry import, several mod-caused crashes); fixes to traffic overtaking, cargo needs lost when a street is upgraded, income paid for force-unloaded cargo, road stop names (every stop name of a town is used before numbers), repeated line subsidy notifications |
 
 The notes name no save format change for any of them. Our saves say otherwise for 40423 or later:
 
@@ -110,6 +111,7 @@ The notes name no save format change for any of them. Our saves say otherwise fo
   - **Re-saving one state varies, on 604 and on 605** (**Observed**): the order of hash-ordered lists (junction edge lists, named company series, the `items*` groups, about 15 MB moved with the same fields), a counter a few bytes after the day table, the `guide_system.gs` time counter, the track-time double near the end, and the preview. About 1.6% of the stream is reordered this way, and a second 605 re-save of an unchanged save also grew by 82 KB in float records just before the sound state (positions and colour-like 0.1 / 1.0 values, perhaps effect state; **Open**).
   - **Open in the tail of the 605 saves:** the free-id list gains one id, and one record about 1.27 MB before the end changes; both came with the mod's removal, so they cannot yet be told from it. A 604 save without mods re-saved on 40425 would settle it.
 - **Build 40425 is on the main screen on 24 October** (**Observed**, Linux): "Build 40425 Linux 64-bit", read from a zoomed screenshot taken as Steam finished the update. Until 18 October the same line read 40420. The re-save above is the first save read from 40425, and it is 605.
+- **40444 still writes 605** (**Observed**, 605, one game, 2026-11-19). Steam finished installing the update at 20:48 local time; a Giga dry game saved at 20:42 on 40425 and again at 20:52 on 40444 (same game date, money moved, so the clock ran a little) both read 605. Their headers match apart from money and stream length, and all 37 script states keep the same keys and `version` values (`mission.gs` and `guide_system.gs` 6, `industries.gs` 1); the only key that changed belongs to a mod's own state. The notes name no format change, but two fixes touch saved state (road stop naming, cargo needs next to an upgraded street); whether either changes a record's layout is untested.
 - **Which build brought 605 is Open.** The dates fit 40423, but no screenshot or save names the build in use on 23 October.
 
 ## Platform in the save (2026-10-10)
